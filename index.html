@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新年快乐祝福卡</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #8B0000 0%, #B22222 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* 红色灯笼样式 - 在卡片内左上角 */
+        .lantern {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 50px;
+            height: 65px;
+            z-index: 100;
+            animation: swing 3s infinite ease-in-out;
+            transform-origin: top center;
+        }
+        
+        .lantern-body {
+            width: 100%;
+            height: 70px;
+            background: #ff0000;
+            border-radius: 30px 30px 15px 15px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .lantern-body:before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 15px;
+            background: #cc0000;
+            border-radius: 10px 10px 0 0;
+        }
+        
+        .lantern-body:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 15px;
+            background: #ff9900;
+            border-radius: 0 0 10px 10px;
+        }
+        
+        .lantern-tassel {
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 30px;
+            background: #ff9900;
+        }
+        
+        .lantern-tassel:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 10px;
+            background: #ffcc00;
+            border-radius: 50%;
+        }
+        
+        .lantern-decoration {
+            position: absolute;
+            top: 20px;
+            left: 10px;
+            width: 40px;
+            height: 30px;
+            border: 2px solid #ffcc00;
+            border-radius: 15px;
+        }
+        
+        @keyframes swing {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+        
+        /* 专辑封面旋转动画 */
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .album-cover.playing {
+            animation: rotate 10s linear infinite;
+        }
+        
+        .card-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            margin-top: 20px;
+        }
+        
+        .card-header {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 30px 25px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* 高级金色文字效果 - 奢华感 */
+        .new-year-text {
+            font-size: 3.2rem;
+            font-weight: 900;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+            position: relative;
+            padding: 15px 0;
+            font-family: 'Microsoft YaHei', 'SimHei', sans-serif;
+            text-transform: uppercase;
+        }
+        
+        /* 主文字 - 高级金色渐变 */
+        .new-year-text span {
+            background: linear-gradient(
+                135deg,
+                #FDB931 0%,
+                #FFD700 20%,
+                #FFF9A5 40%,
+                #FFD700 60%,
+                #FDB931 80%,
+                #FFD700 100%
+            );
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: luxuryGoldShine 5s ease-in-out infinite alternate;
+            position: relative;
+            z-index: 2;
+            display: inline-block;
+            text-shadow: 
+                2px 2px 0px rgba(139, 69, 19, 0.3),
+                0px 0px 30px rgba(255, 215, 0, 0.6);
+        }
+        
+        /* 金色光泽流动效果 - 奢华版 */
+        @keyframes luxuryGoldShine {
+            0% {
+                background-position: 0% 50%;
+                filter: brightness(1.1);
+            }
+            25% {
+                background-position: 100% 50%;
+                filter: brightness(1.3);
+            }
+            50% {
+                background-position: 200% 50%;
+                filter: brightness(1.1);
+            }
+            75% {
+                background-position: 100% 50%;
+                filter: brightness(1.4);
+            }
+            100% {
+                background-position: 0% 50%;
+                filter: brightness(1.1);
+            }
+        }
+        
+        /* 外层光晕 */
+        .new-year-text:before {
+            content: '新年快乐';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                135deg,
+                rgba(253, 185, 49, 0.8) 0%,
+                rgba(255, 215, 0, 0.6) 25%,
+                rgba(255, 255, 255, 0.7) 50%,
+                rgba(255, 215, 0, 0.6) 75%,
+                rgba(253, 185, 49, 0.8) 100%
+            );
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            z-index: 1;
+            filter: blur(15px);
+            animation: haloGlow 4s ease-in-out infinite alternate;
+        }
+        
+        @keyframes haloGlow {
+            0% { opacity: 0.5; }
+            100% { opacity: 0.9; }
+        }
+        
+        /* 金属质感边框效果 */
+        .new-year-text:after {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: -10px;
+            right: -10px;
+            bottom: 5px;
+            background: 
+                radial-gradient(
+                    ellipse at 30% 20%,
+                    rgba(255, 215, 0, 0.4) 0%,
+                    transparent 60%
+                ),
+                radial-gradient(
+                    ellipse at 70% 80%,
+                    rgba(255, 215, 0, 0.3) 0%,
+                    transparent 60%
+                );
+            z-index: 0;
+            border-radius: 10px;
+            filter: blur(25px);
+            animation: metalReflect 6s ease-in-out infinite;
+        }
+        
+        @keyframes metalReflect {
+            0%, 100% { 
+                transform: translateX(0) translateY(0);
+                opacity: 0.6;
+            }
+            33% { 
+                transform: translateX(5px) translateY(-5px);
+                opacity: 0.8;
+            }
+            66% { 
+                transform: translateX(-5px) translateY(5px);
+                opacity: 0.7;
+            }
+        }
+        
+        .year-number {
+            font-size: 5rem;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 
+                0 5px 15px rgba(0, 0, 0, 0.4),
+                0 0 30px rgba(255, 215, 0, 0.3);
+            line-height: 1;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .card-content {
+            padding: 35px 30px;
+            text-align: center;
+        }
+        
+        .greeting {
+            font-size: 1.9rem;
+            margin-bottom: 25px;
+            line-height: 1.5;
+            color: #FFD700;
+            font-weight: bold;
+            text-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+            padding: 10px;
+            border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+        }
+        
+        .message {
+            font-size: 1.25rem;
+            line-height: 1.7;
+            margin-bottom: 35px;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #FFD700;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .music-player {
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        
+        .song-info {
+            display: flex;
+            align-items: center;
+            flex: 1;
+        }
+        
+        .album-cover {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #B8860B 0%, #FFD700 50%, #DAA520 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-size: 1.7rem;
+            color: #fff;
+            border: 3px solid #FFD700;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+        }
+        
+        .song-details h3 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            color: #FFD700;
+        }
+        
+        .song-details p {
+            font-size: 1rem;
+            opacity: 0.9;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .control-btn {
+            background: linear-gradient(135deg, #DAA520 0%, #FFD700 100%);
+            border: none;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            color: #8B4513;
+            font-size: 1.6rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .control-btn:hover {
+            background: linear-gradient(135deg, #FFD700 0%, #FFEC8B 100%);
+            transform: scale(1.08);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+        }
+        
+        .control-btn.active {
+            background: linear-gradient(135deg, #B8860B 0%, #DAA520 100%);
+            color: #fff;
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.7);
+        }
+        
+        .share-section {
+            padding: 25px;
+            text-align: center;
+            margin-top: 25px;
+        }
+        
+        .share-btn {
+            background: linear-gradient(to right, #DAA520, #FFD700, #DAA520);
+            color: #8B4513;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            transition: all 0.3s;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        
+        .share-btn i {
+            margin-right: 12px;
+            font-size: 1.4rem;
+        }
+        
+        .share-btn:hover {
+            background: linear-gradient(to right, #FFD700, #FFEC8B, #FFD700);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+        }
+        
+        .instructions {
+            font-size: 0.95rem;
+            margin-top: 15px;
+            opacity: 0.9;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        /* 烟花效果 */
+        .firework {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10;
+            display: block !important;
+        }
+        
+        /* 雪花特效 */
+        .snowflake {
+            position: fixed;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1rem;
+            top: -20px;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        @keyframes fall {
+            0% {
+                transform: translateY(-20px) rotate(0deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        /* 加载提示 */
+        .loading {
+            font-size: 0.9rem;
+            color: #FFD700;
+            margin-top: 10px;
+        }
+        
+        /* 弹窗样式 */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            backdrop-filter: blur(8px);
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.9) 0%, rgba(178, 34, 34, 0.9) 100%);
+            padding: 50px 40px;
+            border-radius: 25px;
+            text-align: center;
+            max-width: 85%;
+            box-shadow: 
+                0 25px 60px rgba(0, 0, 0, 0.6),
+                0 0 50px rgba(255, 215, 0, 0.4);
+            border: 3px solid #FFD700;
+            position: relative;
+            animation: modalAppear 0.6s ease-out;
+        }
+        
+        @keyframes modalAppear {
+            0% { 
+                transform: scale(0.3) rotate(-10deg); 
+                opacity: 0; 
+            }
+            70% { 
+                transform: scale(1.05) rotate(5deg); 
+                opacity: 1; 
+            }
+            100% { 
+                transform: scale(1) rotate(0deg); 
+                opacity: 1; 
+            }
+        }
+        
+        .modal-title {
+            font-size: 2.8rem;
+            color: #FFD700;
+            margin-bottom: 25px;
+            text-shadow: 
+                0 5px 15px rgba(0, 0, 0, 0.5),
+                0 0 30px rgba(255, 215, 0, 0.6);
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+        
+        .modal-message {
+            font-size: 1.7rem;
+            line-height: 1.6;
+            margin-bottom: 35px;
+            color: #fff;
+            font-weight: bold;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+        }
+        
+        .modal-close {
+            background: linear-gradient(to right, #FFD700, #DAA520);
+            color: #8B0000;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            letter-spacing: 1px;
+        }
+        
+        .modal-close:hover {
+            background: linear-gradient(to right, #FFEC8B, #FFD700);
+            transform: scale(1.05);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+        }
+        
+        .modal-fireworks {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 600px) {
+            .card-container {
+                border-radius: 15px;
+                margin-top: 40px;
+            }
+            
+            .lantern {
+                width: 45px;
+                height: 60px;
+                top: 12px;
+                left: 12px;
+            }
+            
+            .new-year-text {
+                font-size: 2.5rem;
+                letter-spacing: 3px;
+            }
+            
+            .year-number {
+                font-size: 4rem;
+            }
+            
+            .greeting {
+                font-size: 1.6rem;
+            }
+            
+            .message {
+                font-size: 1.1rem;
+                padding: 20px;
+            }
+            
+            .music-player {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 20px;
+            }
+            
+            .controls {
+                margin-top: 20px;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .control-btn {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+            
+            .modal-content {
+                padding: 35px 25px;
+                max-width: 90%;
+            }
+            
+            .modal-title {
+                font-size: 2.2rem;
+            }
+            
+            .modal-message {
+                font-size: 1.4rem;
+            }
+            
+            .share-btn {
+                padding: 12px 25px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 音乐播放弹窗 -->
+    <div class="modal-overlay" id="musicModal">
+        <div class="modal-content">
+            <div class="modal-fireworks" id="modalFireworks"></div>
+            <h2 class="modal-title">🎊 新年祝福 🎊</h2>
+            <p class="modal-message">
+                点击播放按钮，<br>
+                让美妙的音乐开启2025年的好运！<br>
+                🎵 无论如何，新年快乐！ 🎵
+            </p>
+            <button class="modal-close" id="closeModal">关闭弹窗</button>
+        </div>
+    </div>
+    
+    <div class="card-container">
+        <!-- 红色灯笼放在卡片内左上角 -->
+        <div class="lantern">
+            <div class="lantern-body">
+                <div class="lantern-decoration"></div>
+            </div>
+            <div class="lantern-tassel"></div>
+        </div>
+        
+        <div class="card-header">
+            <h1 class="new-year-text"><span>新年快乐</span></h1>
+            <div class="year-number">2025</div>
+            <p style="color: #FFD700; font-size: 1.2rem; margin-top: 10px;">Happy New Year!</p>
+        </div>
+        
+        <div class="card-content">
+            <div class="greeting">新年快乐！</div>
+            
+        <div class="message-box">
+            <p>岁末将至，敬颂冬绥。值此辞旧迎新之际，谨致以最诚挚的问候与祝福。</p>
+            <p>愿新的一年，平安喜乐，诸事顺遂。愿生活温柔以待，愿梦想触手可及，愿所有美好如期而至。</p>
+            <p>2025，愿我们都能在时光的流转中，找到属于自己的“爱”。</p>
+        </div>
+            
+            <div class="music-player">
+                <div class="song-info">
+                    <div class="album-cover" id="albumCover">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <div class="song-details">
+                        <h3>爱爱爱 - 方大同</h3>
+                        <p id="songStatus">点击播放按钮开始音乐</p>
+                        <div id="loadingMessage" class="loading" style="display: none;">
+                            <i class="fas fa-spinner fa-spin"></i> 正在加载音乐...
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="controls">
+                    <!-- 只有一个播放/暂停按钮 -->
+                    <button class="control-btn" id="playBtn">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button class="control-btn" id="volumeBtn">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="share-section">
+                <button class="share-btn" id="shareBtn">
+                    <i class="fas fa-share-alt"></i> 分享祝福给朋友
+                </button>
+                <p class="instructions">点击上方按钮分享到微信或QQ</p>
+                <p class="instructions" style="margin-top: 10px; font-size: 0.9rem;">
+                    <i class="fas fa-info-circle"></i> 提示：点击播放按钮开始音乐，点击页面其他地方有烟花效果！
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 音频元素 -->
+    <audio id="bgMusic" loop>
+        <source src="爱爱爱.mp3" type="audio/mpeg">
+        <source src="https://assets.mixkit.co/music/preview/mixkit-happy-new-year-2021-1084.mp3" type="audio/mpeg">
+        您的浏览器不支持音频播放
+    </audio>
+
+    <script>
+        // 获取DOM元素
+        const bgMusic = document.getElementById('bgMusic');
+        const playBtn = document.getElementById('playBtn');
+        const volumeBtn = document.getElementById('volumeBtn');
+        const shareBtn = document.getElementById('shareBtn');
+        const albumCover = document.getElementById('albumCover');
+        const songStatus = document.getElementById('songStatus');
+        const loadingMessage = document.getElementById('loadingMessage');
+        const musicModal = document.getElementById('musicModal');
+        const closeModal = document.getElementById('closeModal');
+        
+        // 音乐播放状态
+        let isPlaying = false;
+        let isMusicLoaded = false;
+        let hasShownFirstModal = false; // 标记是否已经显示过首次播放弹窗
+        
+        // 检查音乐是否加载完成
+        bgMusic.addEventListener('loadeddata', function() {
+            console.log("音乐加载完成");
+            isMusicLoaded = true;
+            loadingMessage.style.display = 'none';
+            songStatus.textContent = "点击播放按钮开始音乐";
+            
+            // 添加脉冲动画提示用户点击
+            playBtn.classList.add('pulse');
+        });
+        
+        bgMusic.addEventListener('waiting', function() {
+            console.log("音乐正在加载中...");
+            loadingMessage.style.display = 'block';
+            songStatus.textContent = "正在加载音乐...";
+        });
+        
+        bgMusic.addEventListener('error', function(e) {
+            console.error("音乐加载失败:", e);
+            loadingMessage.style.display = 'none';
+            songStatus.textContent = "音乐加载失败，请检查文件路径";
+            playBtn.disabled = true;
+            playBtn.innerHTML = '<i class="fas fa-exclamation-circle"></i>';
+            playBtn.style.opacity = '0.5';
+            
+            // 尝试使用备用音乐源
+            if (bgMusic.src.includes("爱爱爱.mp3")) {
+                console.log("尝试加载备用音乐...");
+                songStatus.textContent = "尝试加载备用音乐...";
+                const sources = bgMusic.querySelectorAll('source');
+                if (sources.length > 1) {
+                    bgMusic.src = sources[1].src;
+                    bgMusic.load();
+                }
+            }
+        });
+        
+        // 监听音乐播放结束事件
+        bgMusic.addEventListener('ended', function() {
+            console.log("音乐播放结束");
+            isPlaying = false;
+            albumCover.classList.remove('playing');
+            songStatus.textContent = "音乐播放完毕，点击重新播放";
+            playBtn.innerHTML = '<i class="fas fa-play"></i>';
+            playBtn.classList.remove('active');
+        });
+        
+        // 关闭弹窗
+        closeModal.addEventListener('click', function() {
+            musicModal.style.display = 'none';
+            // 关闭弹窗后尝试播放音乐
+            if (!isPlaying) {
+                playMusic();
+            }
+        });
+        
+        // 点击弹窗外部也可以关闭
+        musicModal.addEventListener('click', function(e) {
+            if (e.target === musicModal) {
+                musicModal.style.display = 'none';
+                // 关闭弹窗后尝试播放音乐
+                if (!isPlaying) {
+                    playMusic();
+                }
+            }
+        });
+        
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            loadingMessage.style.display = 'block';
+            bgMusic.load();
+            
+            setTimeout(() => {
+                loadingMessage.style.display = 'none';
+                songStatus.textContent = "点击播放按钮开始音乐";
+            }, 1000);
+        });
+        
+        // 播放按钮事件 - 第一次点击显示弹窗
+        playBtn.addEventListener('click', function() {
+            // 如果是第一次点击播放按钮，显示弹窗
+            if (!hasShownFirstModal) {
+                musicModal.style.display = 'flex';
+                hasShownFirstModal = true;
+                return; // 不播放音乐，等用户关闭弹窗
+            }
+            
+            // 不是第一次点击，直接播放/暂停音乐
+            togglePlayPause();
+        });
+        
+        // 播放音乐的函数
+        function playMusic() {
+            if (!isMusicLoaded) {
+                loadingMessage.style.display = 'block';
+                songStatus.textContent = "正在加载音乐...";
+                bgMusic.load();
+                
+                setTimeout(() => {
+                    if (isMusicLoaded) {
+                        togglePlayPause();
+                    }
+                }, 500);
+                return;
+            }
+            
+            togglePlayPause();
+        }
+        
+        // 切换播放/暂停的函数
+        function togglePlayPause() {
+            if (isPlaying) {
+                // 暂停音乐
+                bgMusic.pause();
+                isPlaying = false;
+                albumCover.classList.remove('playing');
+                songStatus.textContent = "音乐已暂停";
+                playBtn.innerHTML = '<i class="fas fa-play"></i>';
+                playBtn.classList.remove('active');
+                console.log("暂停音乐");
+            } else {
+                // 播放音乐
+                bgMusic.play().then(() => {
+                    isPlaying = true;
+                    albumCover.classList.add('playing');
+                    songStatus.textContent = "正在播放新年祝福音乐";
+                    playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                    playBtn.classList.add('active');
+                    loadingMessage.style.display = 'none';
+                    playBtn.classList.remove('pulse');
+                    console.log("播放音乐");
+                }).catch(error => {
+                    console.error("播放失败:", error);
+                    songStatus.textContent = "播放失败，请点击重试";
+                    playBtn.classList.add('pulse');
+                });
+            }
+        }
+        
+        // 音量控制按钮事件
+        let isMuted = false;
+        volumeBtn.addEventListener('click', function() {
+            if (isMuted) {
+                bgMusic.volume = 1;
+                volumeBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+                volumeBtn.classList.remove('active');
+                isMuted = false;
+            } else {
+                bgMusic.volume = 0;
+                volumeBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                volumeBtn.classList.add('active');
+                isMuted = true;
+            }
+        });
+        
+        // 分享功能
+        shareBtn.addEventListener('click', function() {
+            const url = window.location.href;
+            const shareText = " 2025新年快乐！点击接收我的新年祝福  " + url;
+            
+            navigator.clipboard.writeText(shareText).then(() => {
+                alert("祝福语已复制到剪贴板！\n\n您可以将祝福语分享到微信或QQ。\n\n温馨提示：分享时带上文字效果更佳哦！");
+            }).catch(err => {
+                const textArea = document.createElement("textarea");
+                textArea.value = shareText;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand("copy");
+                document.body.removeChild(textArea);
+                alert("祝福语已复制到剪贴板！\n\n您可以将祝福语分享到微信或QQ。\n\n温馨提示：分享时带上文字效果更佳哦！");
+            });
+        });
+        
+        // 烟花效果函数
+        function createFirework(x, y) {
+            const colors = ['#FFD700', '#DAA520', '#FF4500', '#FFFFFF', '#FF9900'];
+            const particleCount = 60;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'firework';
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                document.body.appendChild(particle);
+                
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 2 + Math.random() * 4;
+                const vx = Math.cos(angle) * speed;
+                const vy = Math.sin(angle) * speed;
+                
+                let posX = x;
+                let posY = y;
+                let opacity = 1;
+                
+                const animate = () => {
+                    posX += vx;
+                    posY += vy;
+                    opacity -= 0.02;
+                    
+                    particle.style.left = posX + 'px';
+                    particle.style.top = posY + 'px';
+                    particle.style.opacity = opacity;
+                    
+                    if (opacity > 0) {
+                        requestAnimationFrame(animate);
+                    } else {
+                        if (particle.parentNode) {
+                            document.body.removeChild(particle);
+                        }
+                    }
+                };
+                
+                animate();
+            }
+        }
+        
+        // 创建雪花效果
+        function createSnowflake() {
+            const snowflake = document.createElement('div');
+            snowflake.className = 'snowflake';
+            snowflake.innerHTML = '❄';
+            
+            const startX = Math.random() * window.innerWidth;
+            snowflake.style.left = startX + 'px';
+            
+            const size = 10 + Math.random() * 25;
+            snowflake.style.fontSize = size + 'px';
+            
+            const duration = 5 + Math.random() * 15;
+            snowflake.style.animation = `fall ${duration}s linear forwards`;
+            
+            const delay = Math.random() * 5;
+            snowflake.style.animationDelay = delay + 's';
+            
+            document.body.appendChild(snowflake);
+            
+            setTimeout(() => {
+                if (snowflake.parentNode) {
+                    document.body.removeChild(snowflake);
+                }
+            }, (duration + delay) * 1000);
+        }
+        
+        // 启动雪花效果
+        function startSnowEffect() {
+            for (let i = 0; i < 25; i++) {
+                setTimeout(() => {
+                    createSnowflake();
+                }, i * 200);
+            }
+            
+            setInterval(createSnowflake, 400);
+        }
+        
+        // 启动雪花效果
+        startSnowEffect();
+        
+        // 点击页面创建烟花
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.control-btn') && 
+                !e.target.closest('.share-btn') && 
+                !e.target.closest('.modal-content') &&
+                e.target !== closeModal) {
+                createFirework(e.clientX, e.clientY);
+            }
+        });
+        
+        // 监听页面可见性变化
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden && isPlaying) {
+                bgMusic.pause();
+                isPlaying = false;
+                albumCover.classList.remove('playing');
+                songStatus.textContent = "音乐已暂停";
+                playBtn.innerHTML = '<i class="fas fa-play"></i>';
+                playBtn.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
